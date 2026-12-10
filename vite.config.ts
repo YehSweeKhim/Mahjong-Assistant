@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -31,8 +31,33 @@ const pwa = VitePWA({
   },
 });
 
+/**
+ * What the browser may load: only the app's own files. GitHub Pages can't send security headers, so the rule goes in
+ * the page itself. Styles may be written inline, as the loading screen and the animations do; scripts may not.
+ */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  // Small pictures are built into the page and the script as data: addresses
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+
+/** Only in the build: the dev server needs inline scripts of its own to reload the page as you edit */
+const contentSecurityPolicy: Plugin = {
+  name: 'content-security-policy',
+  apply: 'build',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CONTENT_SECURITY_POLICY }, injectTo: 'head-prepend' },
+  ],
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), pwa],
+  plugins: [react(), tailwindcss(), pwa, contentSecurityPolicy],
   // `@/` means src/, read from tsconfig.json's paths (Vite's documented resolve.tsconfigPaths)
   resolve: { tsconfigPaths: true },
   test: {

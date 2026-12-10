@@ -31,9 +31,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # The app is served from a folder named after the repository
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
-      - uses: actions/configure-pages@v6
+      # Where the site lives: a folder named after the repository, or the top of a custom domain
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm run build -- --base=${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
