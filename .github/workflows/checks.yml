@@ -1,0 +1,31 @@
+# Runs every check on each push and pull request, once the project is on GitHub
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+# It only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      # Type check, and the same build that would be deployed
+      - run: npm run build
+      # The tests, failing if coverage falls below the floor in vite.config.ts
+      - run: npm run coverage -- --testTimeout=30000
+      # Security advisories, high or worse. All packages, since the offline service worker that ships to players is
+      # built from Workbox, which is only listed as a development one
+      - run: npm audit --audit-level=high

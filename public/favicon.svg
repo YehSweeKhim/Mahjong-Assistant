@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The logo's tile in its own proportions, taller than wide, as tall as a tab allows, with a big bold 發 so it still reads at 16 px -->
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1E6CE"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F9474"/><stop offset="1" stop-color="#1A6A50"/></linearGradient>
+  </defs>
+  <rect x="9" y="7" width="46" height="57" rx="10" fill="#0E4A38"/>
+  <rect x="9" y="4.5" width="46" height="57" rx="10" fill="url(#back)"/>
+  <rect x="9" y="0.75" width="46" height="53" rx="10" fill="url(#face)" stroke="#D9B45A" stroke-width="1.5"/>
+  <text x="32" y="40" text-anchor="middle" font-size="37" font-weight="900" fill="#0F6B48" stroke="#0F6B48" stroke-width="0.9" font-family="'Songti SC','Noto Serif TC',serif">發</text>
+</svg>

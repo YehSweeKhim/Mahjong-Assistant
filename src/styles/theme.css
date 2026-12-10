@@ -1,0 +1,96 @@
+/* Tailwind v4 for this app, without Preflight: base.css keeps its own reset, so adding Tailwind
+   changes nothing on screen by itself. Layers and file imports are the ones Tailwind's docs give for
+   leaving Preflight out. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+/* Look for classes only in src/, not in docs, notes or the audit report */
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../';
+
+/* Only the app's own colours and breakpoints exist as classes: no bg-red-500, no stray hex values. */
+@theme {
+  --color-*: initial;
+  --breakpoint-*: initial;
+
+  /* The app's three screen widths. max-desktop: means below 960px, as the old media queries did. */
+  --breakpoint-phone: 32.5625rem; /* 521px: below it, phones */
+  --breakpoint-tablet: 45.0625rem; /* 721px: below it, the nav moves to the bottom */
+  --breakpoint-desktop: 60rem; /* 960px: below it, columns stack */
+}
+
+/* Colours use shadcn/ui's token names, so components added with the shadcn CLI work unchanged:
+   a surface token (card) pairs with a -foreground token (the text on it). The values point at the
+   app's palette in palette.css, so there is one palette. Change a value here, or a palette value
+   there, and everything using the role follows. */
+:root {
+  --background: var(--linen); /* the page */
+  --foreground: var(--ink);
+  --card: var(--paper); /* panels and cards */
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--coral); /* the main action and the chosen option */
+  --primary-foreground: #fff;
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2); /* recessed areas */
+  --muted-foreground: var(--ink-2);
+  --accent: rgba(34, 29, 26, 0.07); /* the hover wash */
+  --accent-foreground: var(--ink);
+  --destructive: var(--coral-ink); /* removes something */
+  --border: var(--line);
+  --input: var(--line-2); /* the stronger line: field borders, the switch's off track */
+  --ring: var(--jade); /* keyboard focus */
+
+  /* The app's own roles, beyond shadcn's set */
+  --inverse: var(--ink); /* the dark fill: the stakes button while Table settings is open */
+  --inverse-foreground: #fff;
+  --subtle-foreground: var(--ink-3); /* the quietest text */
+  --success: var(--jade-ink); /* money in */
+}
+
+@theme inline {
+  --color-white: #fff;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-success: var(--success);
+  --color-gold: var(--gold); /* brass */
+  --color-lacquer: var(--lacquer); /* the red packet */
+  --color-cream: var(--cream); /* writing on the red packet, and on jade */
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-foreground: var(--gold-ink);
+  --color-note: var(--note); /* the Guide's gold notes */
+  --color-note-deep: var(--note-deep);
+  --color-note-foreground: var(--note-ink);
+  --color-note-label: var(--note-label);
+  --color-note-icon: var(--note-icon);
+  --color-tile-edge: var(--tile-edge); /* the edge of a button shaped like a tile */
+
+  --font-display: var(--f-display);
+  --font-ui: var(--f-ui);
+  --font-zh: var(--f-zh);
+  --radius-panel: var(--r-lg);
+  --radius-card: var(--r-md);
+  --shadow-surface: var(--shadow-panel);
+}

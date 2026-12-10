@@ -1,0 +1,13 @@
+/* The CSS that isn't a utility class, one file for each part of the app. The order matters: a later file
+   wins over an earlier one where two rules are equally specific. The classes are in Tailwind's components
+   layer, so a utility class on an element overrides them. */
+@import './chinese.css' layer(components);
+@import './palette.css';
+@import './base.css';
+@import './layout.css' layer(components);
+@import './payout-card.css' layer(components);
+@import './tiles.css' layer(components);
+@import './compass.css' layer(components);
+@import './table-pill.css' layer(components);
+@import './motion.css' layer(components);
+@import './overrides.css';

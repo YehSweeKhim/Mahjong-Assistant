@@ -1,0 +1,71 @@
+/* ---------- Shell ---------- */
+.page {
+  min-height: 100dvh;
+}
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 24px;
+}
+/* On a phone the nav floats over the bottom of the page, so room is left for it */
+@media (max-width: 720px) {
+  .app-container {
+    padding-bottom: 72px;
+  }
+}
+/* Build hand gets more under its last card, so it can be scrolled well up from the bottom edge to tap */
+.app-container.roomy {
+  padding-bottom: 96px;
+}
+@media (max-width: 720px) {
+  .app-container.roomy {
+    padding-bottom: 160px;
+  }
+}
+
+/* ---------- Workspace ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.work-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.mode-seg {
+  align-self: flex-start;
+}
+/* One tile size across the page. This is the width of a tile in Your hand on a wide screen (the panel, less the
+   Compass and the rack's padding and gaps, in fourteen), for the other panels to use; it needs the panel to be
+   an @container. Never under 24 px, so there is always something to hit */
+.hand-sized {
+  --tile: max(24px, calc((100cqw - 180px) / 14));
+}
+
+/* ---------- Narrower screens ---------- */
+/* The columns stack, with the payout under the tabs and above the controls */
+@media (max-width: 959px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .work-col {
+    display: contents;
+  }
+  .mode-seg {
+    order: -2;
+  }
+  .payout-col {
+    order: -1;
+  }
+}
+@media (max-width: 720px) {
+  .app-container {
+    padding-top: 6px;
+    padding-inline: 12px;
+  }
+}

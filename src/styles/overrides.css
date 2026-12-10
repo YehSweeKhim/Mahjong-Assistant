@@ -1,0 +1,10 @@
+/* The only rules that must beat a Tailwind class, so they are outside every layer. Keep this file short: anything
+   else belongs in the file for its part of the app, where a class on the element can override it. */
+
+/* Once the sliding highlight is in place, the chosen option drops its own raised look, or it would be white at
+   once and hide the highlight sliding to it */
+[data-thumb='ready'] > [aria-current='page'],
+[data-thumb='ready'] > [data-checked] {
+  background: transparent;
+  box-shadow: none;
+}

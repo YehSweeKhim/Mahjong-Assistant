@@ -1,0 +1,424 @@
+/* ---------- The Compass: a luopan (羅盤) ----------
+   Lacquered rim in the 24 mountains (it takes the seat colour), brass ring, black lacquer plate with
+   red cross-threads, ivory seat medallions, a brass round coin and a red needle, with a resting tilt. */
+.compass-slot {
+  flex: none;
+  width: 96px;
+  height: 104px;
+}
+/* The dial is drawn at 136 px and scaled down to fit its slot */
+.dial-stage {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  perspective: 520px;
+  transform: scale(0.7);
+  transform-origin: top left;
+}
+.dial-stage::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -14px;
+  height: 22px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(34, 29, 26, 0.4), transparent);
+  filter: blur(3px);
+}
+.dial {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* It rests tilted back 14 degrees, and leans a little further toward a mouse (--lean-*, set by Compass.tsx) */
+  transform-style: preserve-3d;
+  transform: rotateX(calc(14deg + var(--lean-x, 0deg))) rotateY(var(--lean-y, 0deg));
+  transition: transform 0.18s ease-out;
+  /* Dragging the needle must not scroll the page */
+  touch-action: none;
+  cursor: grab;
+}
+.dial[data-dragging] {
+  cursor: grabbing;
+}
+/* Each seat's colour from the Four Symbols (四象): the rim and the chosen seat take it, nothing else does.
+   East azure dragon 青, South vermilion bird 朱, West white tiger 白, North black tortoise 玄. */
+/* Each wind in its direction's traditional colour: East green (wood), South red (fire), West white (metal),
+   North black (water). The chosen seat colours the whole dial */
+.dial[data-seat='east'],
+.seat-coin[data-seat='east'] {
+  --gem: #178a55;
+  --gem-ink: #ffffff;
+  --rim: #0f6b41;
+}
+.dial[data-seat='south'],
+.seat-coin[data-seat='south'] {
+  --gem: #d02e1e;
+  --gem-ink: #ffffff;
+  --rim: #9e1f14;
+}
+.dial[data-seat='west'],
+.seat-coin[data-seat='west'] {
+  --gem: #ffffff;
+  --gem-ink: #3a3f47;
+  --rim: #a9b0ba;
+}
+.dial[data-seat='north'],
+.seat-coin[data-seat='north'] {
+  --gem: #16181d;
+  --gem-ink: #ffffff;
+  --rim: #23262e;
+}
+.dial > * {
+  position: absolute;
+  border-radius: 50%;
+}
+.dial::before,
+.dial::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.dial::before {
+  background: color-mix(in srgb, var(--rim) 55%, #000);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+  transform: translateY(5px) translateZ(-1px);
+}
+.dial::after {
+  box-shadow:
+    0 0 0 1.5px #b88a2e,
+    inset 0 2px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.35);
+  transform: translateZ(1px);
+}
+.dial-rim {
+  inset: 0;
+  background:
+    repeating-conic-gradient(from -0.6deg, rgba(243, 216, 142, 0.85) 0 1.2deg, transparent 1.2deg 15deg),
+    radial-gradient(
+      circle at 40% 30%,
+      color-mix(in srgb, var(--rim) 80%, #fff) 0%,
+      var(--rim) 45%,
+      color-mix(in srgb, var(--rim) 70%, #000) 100%
+    );
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 13px), #000 calc(100% - 12.5px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 13px), #000 calc(100% - 12.5px));
+  transition: background 0.45s var(--ease);
+}
+.dial-ring {
+  inset: 12px;
+  background: conic-gradient(from 210deg, #fff0be, #c8952e, #fff5d4, #a97a24, #f2cf73, #b88a2e, #fff0be);
+  box-shadow:
+    0 0 0 1px rgba(60, 38, 6, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.35);
+  transform: translateZ(4px);
+}
+.dial-face {
+  inset: 16px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 0.6px),
+      rgba(214, 64, 48, 0.9) calc(50% - 0.6px),
+      rgba(214, 64, 48, 0.9) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      0deg,
+      transparent calc(50% - 0.6px),
+      rgba(214, 64, 48, 0.9) calc(50% - 0.6px),
+      rgba(214, 64, 48, 0.9) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    radial-gradient(circle at 38% 30%, #3a302a 0%, #1e1916 48%, #120e0c 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateZ(6px);
+}
+.dial-face::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -0.4deg, rgba(243, 216, 142, 0.7) 0 0.8deg, transparent 0.8deg 5deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+}
+.dial-face::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(243, 216, 142, 0.35);
+  background: radial-gradient(
+    circle closest-side,
+    transparent calc(100% - 16px),
+    rgba(243, 216, 142, 0.28) calc(100% - 16px),
+    rgba(243, 216, 142, 0.28) calc(100% - 15px),
+    transparent calc(100% - 15px)
+  );
+}
+.dial-gloss {
+  inset: 16px;
+  pointer-events: none;
+  transform: translateZ(7px);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 8%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07), transparent 45%);
+  translate: var(--shine-x, 0) var(--shine-y, 0);
+}
+.dial-needle {
+  inset: 0;
+  border-radius: 0;
+  pointer-events: none;
+  transform: translateZ(10px);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+  /* A spring: it overshoots the seat and settles back */
+  transition: rotate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Under the finger it follows at once */
+.dial[data-dragging] .dial-needle {
+  transition: none;
+}
+.dial-needle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Ivory seat medallions, the same material as the tile faces */
+.seat-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle at 40% 30%, #ffffff 0%, #f6eedf 55%, #dccaae 100%);
+  color: var(--ink);
+  font-family: var(--f-zh);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow:
+    0 2px 0 #a8937a,
+    0 4px 6px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(184, 138, 46, 0.6);
+  /* The chosen seat grows and the old one shrinks together, overshooting a touch and settling */
+  transition:
+    translate 0.2s var(--ease),
+    scale 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.25s;
+}
+.seat-n {
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(14px);
+}
+.seat-s {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(14px);
+}
+.seat-e {
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) translateZ(14px);
+}
+.seat-w {
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%) translateZ(14px);
+}
+@media (hover: hover) {
+  .seat-medallion:not(.active):hover {
+    translate: 0 -2px;
+    background: radial-gradient(circle at 40% 30%, #ffffff, #fff8ec 55%, #e6d6bf);
+  }
+}
+/* The other three show their colour in the character (West's white is drawn as silver, to be read on ivory) */
+.seat-e {
+  color: #0f7a48;
+}
+.seat-s {
+  color: #c0271a;
+}
+.seat-w {
+  color: #7c8591;
+}
+.seat-n {
+  color: #111317;
+}
+/* The chosen seat: a gem in its seat colour with a brass ring */
+.seat-medallion.active {
+  z-index: 4;
+  scale: 1.28;
+  color: var(--gem-ink);
+  background: radial-gradient(
+    circle at 38% 28%,
+    color-mix(in srgb, var(--gem) 40%, #fff) 0%,
+    var(--gem) 50%,
+    color-mix(in srgb, var(--gem) 70%, #000) 100%
+  );
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--gem) 55%, #000),
+    0 0 0 2.5px #f0c95e,
+    0 0 0 4px rgba(60, 38, 6, 0.55),
+    0 0 18px 5px rgba(243, 200, 94, 0.75),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+}
+/* Which seat is yours has to be unmistakable: it says so, in a white ring, while the other three sit back */
+.seat-medallion:not(.active) {
+  scale: 0.88;
+}
+.seat-medallion.active::after {
+  content: 'You';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  translate: -50% 0;
+  z-index: 1;
+  padding: 1px 6px 2px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+  animation: you-in 0.25s 0.12s var(--ease) backwards;
+}
+@keyframes you-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+/* North's tag goes above it: below, the round coin in the middle would cover it */
+.seat-n.active::after {
+  bottom: auto;
+  top: -9px;
+}
+/* The seat the dragged needle is over lights up */
+.seat-medallion[data-lit] {
+  z-index: 3;
+  scale: 1.2;
+  box-shadow:
+    0 0 0 2.5px #f0c95e,
+    0 0 16px 6px rgba(243, 200, 94, 0.8);
+}
+/* The brass coin in the centre shows the round wind */
+.round-coin {
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle at 38% 28%, #fff7da 0%, #efcb6e 32%, #c3902f 68%, #8a5f17 100%);
+  color: #3d2a05;
+  font-family: var(--f-zh);
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
+  box-shadow:
+    0 3px 0 #6e4a10,
+    0 6px 10px rgba(0, 0, 0, 0.55),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transform: translate(-50%, -50%) translateZ(18px);
+  transition: translate 0.2s var(--ease);
+}
+@media (hover: hover) {
+  .round-coin:hover {
+    translate: 0 -2px;
+  }
+}
+.seat-medallion:focus-visible,
+.round-coin:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+/* Scaled down, a wind is small to hit with a finger, so each takes taps a little beyond its edge */
+.seat-medallion::before,
+.round-coin::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+@media (max-width: 959px) {
+  .compass-slot {
+    width: 84px;
+    height: 90px;
+  }
+  .dial-stage {
+    transform: scale(0.62);
+  }
+}
+/* A phone: it shares the rack's row, as big as leaves the tiles a good size, with the winds on it drawn bigger
+   than elsewhere so a thumb can hit them */
+@media (max-width: 720px) {
+  .compass-slot {
+    width: 90px;
+    height: 96px;
+  }
+  .dial-stage {
+    transform: scale(0.66);
+  }
+  .seat-medallion {
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
+  }
+  .seat-medallion::before {
+    inset: -7px;
+  }
+  .seat-n {
+    top: 11px;
+  }
+  .seat-s {
+    bottom: 11px;
+  }
+  .seat-e {
+    right: 11px;
+  }
+  .seat-w {
+    left: 11px;
+  }
+  .round-coin {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .compass-slot {
+    width: 76px;
+    height: 82px;
+  }
+  .dial-stage {
+    transform: scale(0.56);
+  }
+}
+@media (max-width: 340px) {
+  .compass-slot {
+    width: 66px;
+    height: 72px;
+  }
+  .dial-stage {
+    transform: scale(0.485);
+  }
+}

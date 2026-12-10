@@ -1,0 +1,86 @@
+/* ---------- The table pill in the top bar ---------- */
+/* The top bar's two coins are the same domed coin in different metals: yours in your seat's colour, the round's in brass */
+.seat-coin,
+.round-pill-coin {
+  background: radial-gradient(
+    circle at 38% 28%,
+    color-mix(in srgb, var(--gem) 40%, #fff) 0%,
+    var(--gem) 50%,
+    color-mix(in srgb, var(--gem) 70%, #000) 100%
+  );
+  color: var(--gem-ink);
+  box-shadow:
+    0 0 0 1px var(--rim),
+    0 2px 0 var(--rim),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+}
+.round-pill-coin {
+  --gem: #d9a93f;
+  --gem-ink: #3d2a05;
+  --rim: #8a5f17;
+}
+/* A part pops when its value changes (the element is remounted), and the payout slides in from nothing */
+@keyframes pill-pop {
+  45% {
+    transform: scale(1.18);
+  }
+}
+@keyframes pill-slide {
+  from {
+    max-width: 0;
+    padding-inline: 0;
+    opacity: 0;
+  }
+  to {
+    max-width: 140px;
+    opacity: 1;
+  }
+}
+.pill-pop {
+  display: inline-flex;
+  animation: pill-pop 0.35s var(--ease);
+}
+.pill-slide {
+  overflow: hidden;
+  animation: pill-slide 0.3s var(--ease);
+}
+/* The control the pill jumped to, ringed in gold for a moment */
+[data-pill-target] {
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color 0.25s;
+}
+[data-pill-target][data-ringed] {
+  outline-color: var(--gold);
+}
+/* A ring would miss the round dial (its slot isn't square), so the Compass itself glows and pulses */
+.compass-slot[data-pill-target] {
+  outline: 0;
+  transition: filter 0.25s;
+}
+.compass-slot[data-ringed] {
+  filter: drop-shadow(0 0 5px rgba(231, 184, 75, 0.95)) drop-shadow(0 0 12px rgba(231, 184, 75, 0.7));
+  animation: compass-pulse 0.5s var(--ease) 2;
+}
+@keyframes compass-pulse {
+  50% {
+    scale: 1.1;
+  }
+}
+/* A ring round the small win switch looked like a stray circle, so the switch itself lights up gold and bounces */
+[data-pill-target='win'] {
+  outline: 0;
+}
+[data-pill-target='win'][data-ringed] [role='radiogroup'] {
+  transform-origin: left center;
+  animation: toggle-flash 0.55s 0.15s var(--ease) 2;
+}
+@keyframes toggle-flash {
+  50% {
+    scale: 1.1;
+    background-color: rgba(243, 216, 142, 0.75);
+  }
+}
+.payout-col[data-pill-target] {
+  border-radius: var(--r-lg);
+}

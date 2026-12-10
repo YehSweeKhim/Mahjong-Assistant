@@ -1,0 +1,46 @@
+/* Lacquer & Jade: colours and materials from the objects on a mahjong table (see the spec's Visual System).
+   theme.css turns these into the colour roles that components use. */
+:root {
+  --linen: #f1ebdf; /* canvas — bone, like tile faces */
+  --paper: #fffcf6; /* panels — ivory */
+  --paper-2: #f7f1e6; /* recessed surfaces */
+  --ink: #221d1a; /* sumi lacquer */
+  --ink-2: #5c534b;
+  --ink-3: #70665c; /* the quietest text, still 4.5:1 or better on every surface */
+  --line: rgba(34, 29, 26, 0.09);
+  --line-2: rgba(34, 29, 26, 0.16);
+  --coral: #c23b2e; /* cinnabar — 中, primary */
+  --coral-ink: #9e2a20;
+  --gold: #d4a63f; /* brass */
+  --gold-soft: #f3d88e;
+  --jade: #1f6e57; /* 發, tile backs, money in */
+  --jade-ink: #0f7350;
+  --lacquer: #8f231b; /* red packet */
+  --cream: #fff4e6; /* writing on the red packet, and on jade */
+  --gold-ink: #3d2a05; /* writing on gold */
+  /* The Guide's gold notes: House rule, Important and the tips */
+  --note: #fdf3d8;
+  --note-deep: #fbf0d3;
+  --note-ink: #5c430a;
+  --note-label: #7a5a12;
+  --note-bar: #c98a12;
+  --note-icon: #b7791f;
+  /* An ivory button shaped like a tile */
+  --tile-edge: #e2d3b8;
+  --tile-shade: #f6eedd;
+  /* The wooden rack the hand stands on */
+  --rack-top: #f6efe3;
+  --rack-bottom: #eadbc6;
+  --rack-edge: #d9c3a3;
+
+  /* The one font for Chinese, everywhere. The Latin fonts have no Chinese characters, so it sits right after
+     them in their stacks: Chinese inside ordinary text comes out in it too */
+  --f-zh: 'Han', 'Noto Serif TC', 'Songti SC', 'Noto Serif CJK SC', serif;
+  --f-display: 'Bricolage Grotesque', 'Figtree', 'Han', 'Noto Serif TC', 'Songti SC', 'Noto Serif CJK SC', system-ui, sans-serif;
+  --f-ui: 'Figtree', 'Han', 'Noto Serif TC', 'Songti SC', 'Noto Serif CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --r-lg: 24px;
+  --r-md: 16px;
+  --shadow-panel: 0 1px 0 rgba(34, 29, 26, 0.04), 0 10px 30px -18px rgba(34, 29, 26, 0.28);
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}

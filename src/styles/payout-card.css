@@ -1,0 +1,194 @@
+/* ---------- Hand Payout: red packet + receipt ---------- */
+.payout-col {
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 14px 22px rgba(34, 29, 26, 0.14));
+}
+.payout-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 24px 24px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(255, 190, 120, 0.18), transparent 60%),
+    linear-gradient(165deg, #a92c21 0%, var(--lacquer) 55%, #6e1912 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(243, 216, 142, 0.18),
+    inset 0 1px 0 rgba(255, 230, 190, 0.25);
+}
+.payout-card::after {
+  content: '發';
+  position: absolute;
+  right: -14px;
+  bottom: -46px;
+  font-family: var(--f-zh);
+  font-size: 168px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(243, 216, 142, 0.09);
+  pointer-events: none;
+}
+.payout-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 16px;
+}
+.tai-chip {
+  background: linear-gradient(180deg, #f6de9a, var(--gold));
+  color: #3d2a05;
+  font-weight: 800;
+  border-radius: 99px;
+  padding: 3px 10px;
+}
+.payout-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2px;
+}
+.payout-amount {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(48px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+.payout-headline {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.4;
+}
+
+.ledger-card {
+  position: relative;
+  background: var(--paper);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  padding: 20px 24px;
+  /* ticket notches where the red packet tears off */
+  -webkit-mask:
+    radial-gradient(circle 10px at 0 0, transparent 98%, #000) top left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 0, transparent 98%, #000) top right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 10px at 0 0, transparent 98%, #000) top left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 0, transparent 98%, #000) top right / 51% 100% no-repeat;
+}
+/* The other half of each notch, cut from the bottom of the red packet, so the two make a full round bite */
+.payout-col:has(> .ledger-card) .payout-card {
+  -webkit-mask:
+    radial-gradient(circle 10px at 0 100%, transparent 98%, #000) bottom left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 100%, transparent 98%, #000) bottom right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 10px at 0 100%, transparent 98%, #000) bottom left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 100%, transparent 98%, #000) bottom right / 51% 100% no-repeat;
+}
+/* Still waiting for tiles: no receipt under it, so it is rounded all the way round */
+.payout-col:not(:has(> .ledger-card)) .payout-card {
+  border-radius: var(--r-lg);
+}
+.ledger-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  border-top: 2px dashed var(--line-2);
+}
+
+/* The receipt toggle only exists on phones/tablets, where the payout sits above the controls */
+.receipt-toggle {
+  display: none;
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 959px) {
+  .receipt-toggle {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    height: 36px;
+    padding: 0 14px 0 16px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 244, 230, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(243, 216, 142, 0.35);
+    color: #fff4e6;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .receipt-toggle svg {
+    transition: transform 0.25s var(--ease);
+  }
+  /* The card's bottom corners round off and square up smoothly as the receipt leaves and arrives */
+  .payout-card {
+    transition: border-radius 0.25s var(--ease);
+  }
+  .receipt-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .payout-col:not(.receipt-open) .ledger-card {
+    display: none;
+  }
+  /* Held at the height it had while tiles in the hand are tapped (useHeldCard) */
+  .workspace[data-held-card] .payout-card {
+    min-height: var(--held-card);
+  }
+  /* With less to say than before, it sits in the middle */
+  .workspace[data-held-card] .payout-col.pending .payout-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  /* With the receipt shut there is nothing to tear off, so the card is whole again */
+  .payout-col:not(.receipt-open) .payout-card {
+    border-radius: var(--r-lg);
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+@media (max-width: 720px) {
+  .payout-card {
+    padding: 16px 18px 18px;
+  }
+  .ledger-card {
+    padding: 16px 18px;
+  }
+}
+
+/* The card's note when bites are counted in, and the receipt's Instant payouts block */
+.payout-sub {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- The payout card before a built hand can be scored ---------- */
+.pending-amount {
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+/* The tai chip, with a note when the tai limit cut the hand down */
+.tai-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.capped-note {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 244, 230, 0.75);
+}

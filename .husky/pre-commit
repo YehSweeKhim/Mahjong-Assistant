@@ -1,0 +1,4 @@
+# Before each commit: tidy and check the files being committed, then type check the project.
+# The tests are slower, so they run in .github/workflows/checks.yml.
+npx lint-staged
+npm run typecheck

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-SG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F1EBDF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Mahjong SG</title>
+    <link rel="stylesheet" href="/src/styles/flipped-table.css" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Shown while the app is still loading, and replaced by it the moment it starts: the crash screen's flying
+           tiles, written out here since no script has run yet (styles in src/styles/flipped-table.css) -->
+      <div class="loading" role="status">
+        <div class="crash-felt" aria-hidden="true">
+          <span class="crash-tile" style="--x: -122px; --y: -6px; --tilt: -24deg; --delay: 400ms"><span class="crash-lift"><span class="crash-turn"><span class="tile"><img src="/src/assets/tiles/honours/wind-east.webp" alt="" /></span></span></span></span>
+          <span class="crash-tile" style="--x: -74px; --y: -34px; --tilt: 38deg; --delay: 460ms"><span class="crash-lift"><span class="crash-turn"><span class="tile"><img src="/src/assets/tiles/suits/circle-5.webp" alt="" /></span></span></span></span>
+          <span class="crash-tile" style="--x: -36px; --y: 2px; --tilt: -8deg; --delay: 520ms"><span class="crash-lift"><span class="crash-turn"><span class="tile"><img src="/src/assets/tiles/honours/dragon-green.webp" alt="" /></span></span></span></span>
+          <span class="crash-tile" style="--x: 4px; --y: -44px; --tilt: 76deg; --delay: 580ms"><span class="crash-lift"><span class="crash-turn"><span class="tile tile-back"></span></span></span></span>
+          <span class="crash-tile" style="--x: 34px; --y: -4px; --tilt: 15deg; --delay: 640ms"><span class="crash-lift"><span class="crash-turn"><span class="tile"><img src="/src/assets/tiles/honours/dragon-red.webp" alt="" /></span></span></span></span>
+          <span class="crash-tile" style="--x: 82px; --y: -30px; --tilt: -52deg; --delay: 700ms"><span class="crash-lift"><span class="crash-turn"><span class="tile"><img src="/src/assets/tiles/suits/bamboo-1.webp" alt="" /></span></span></span></span>
+          <span class="crash-tile crash-cat" style="--x: 122px; --y: 0px; --tilt: 9deg; --delay: 760ms"><span class="crash-lift"><span class="crash-turn"><span class="tile"><img src="/src/assets/tiles/bonus/animal-cat.webp" alt="" /></span></span></span></span>
+        </div>
+        <h1>Shuffling the tiles</h1>
+        <p>Your table will be ready in a moment.</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

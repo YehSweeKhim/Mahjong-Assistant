@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+.DS_Store
+*.tsbuildinfo
+images/
+__pycache__/
+.claude/

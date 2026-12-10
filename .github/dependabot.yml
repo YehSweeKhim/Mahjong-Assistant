@@ -1,0 +1,19 @@
+# Opens a pull request when a package has a new version or a security fix
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # The small updates come as one pull request, not one each
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Held at 6.0 until typescript-eslint supports 7 (see eslint.config.mjs)
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

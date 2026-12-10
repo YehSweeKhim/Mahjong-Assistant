@@ -1,0 +1,182 @@
+/* The flipped table: tiles thrown up that tumble into a heap and go on bobbing. The crash screen and the loading
+   screen both use it. It is its own file, linked from index.html, because the loading screen shows before any
+   script has run: so it leans on nothing else, and gives each colour a fallback. */
+
+.crash-tile .tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 10;
+}
+.crash-tile .tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.crash-tile .tile-back {
+  border-radius: 14% / 10%;
+  background: linear-gradient(180deg, #2a8063 0%, #1f6e57 60%, #185a47 100%);
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.crash-felt {
+  position: relative;
+  width: min(320px, 100%);
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(31, 110, 87, 0.22), rgba(31, 110, 87, 0.1) 70%, transparent);
+}
+.crash-tile {
+  position: absolute;
+  left: calc(50% - 23px);
+  bottom: 40px;
+  width: 46px;
+  cursor: pointer;
+  translate: var(--x) 0;
+  animation: crash-across 1s var(--delay) cubic-bezier(0.25, 0.55, 0.45, 1) backwards;
+}
+.crash-lift {
+  display: block;
+  translate: 0 var(--y);
+  animation: crash-fall 1.3s var(--delay) backwards;
+}
+.crash-turn {
+  display: block;
+  rotate: var(--tilt);
+  filter: drop-shadow(0 6px 5px rgba(34, 29, 26, 0.22));
+  animation: crash-spin 1.15s var(--delay) cubic-bezier(0.2, 0.55, 0.3, 1) backwards;
+}
+/* The drift and the spin run on without a pause while gravity does its own thing: up, down, two small bounces */
+@keyframes crash-across {
+  from {
+    translate: 0 0;
+  }
+}
+@keyframes crash-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: calc(var(--tilt) + 720deg);
+  }
+}
+@keyframes crash-fall {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.33, 0.66, 0.66, 1);
+  }
+  36% {
+    translate: 0 -165px;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+  }
+  70% {
+    translate: 0 var(--y);
+    animation-timing-function: cubic-bezier(0.33, 0.66, 0.66, 1);
+  }
+  81% {
+    translate: 0 calc(var(--y) - 16px);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+  }
+  91% {
+    translate: 0 var(--y);
+    animation-timing-function: cubic-bezier(0.33, 0.66, 0.66, 1);
+  }
+  95.5% {
+    translate: 0 calc(var(--y) - 3px);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0.33);
+  }
+  100% {
+    translate: 0 var(--y);
+  }
+}
+/* Once down they go on bobbing and rocking, swaying there and back, each a beat after the last */
+.crash-tile .tile {
+  --rock: 5deg;
+  animation: crash-bob 1.5s calc(1.35s + var(--delay) * 3) ease-in-out infinite alternate;
+}
+.crash-tile:nth-child(even) .tile {
+  --rock: -5deg;
+}
+@keyframes crash-bob {
+  to {
+    translate: 0 -8px;
+    rotate: var(--rock);
+  }
+}
+/* The cat can't keep still */
+.crash-cat img {
+  animation: crash-wiggle 2.6s 1.6s infinite;
+}
+@keyframes crash-wiggle {
+  0%,
+  70%,
+  100% {
+    rotate: 0deg;
+  }
+  76% {
+    rotate: -14deg;
+  }
+  82% {
+    rotate: 12deg;
+  }
+  88% {
+    rotate: -8deg;
+  }
+  94% {
+    rotate: 4deg;
+  }
+}
+
+/* ---------- The loading screen (in index.html) ---------- */
+body:has(> #root > .loading) {
+  margin: 0;
+  background: var(--linen, #f1ebdf);
+}
+/* Hidden for the first 0.4s, so a quick start never flashes it */
+.loading {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  text-align: center;
+  color: var(--ink, #221d1a);
+  animation: loading-in 0.3s 0.4s backwards;
+}
+.loading .crash-felt {
+  margin-top: 0;
+}
+.loading h1 {
+  margin: 28px 0 0;
+  font:
+    800 28px/1.15 'Bricolage Grotesque',
+    'Figtree',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.loading p {
+  margin: 10px 0 0;
+  font:
+    400 15px/1.5 'Figtree',
+    system-ui,
+    sans-serif;
+  color: var(--ink-2, #5c534b);
+}
+@keyframes loading-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading,
+  .loading * {
+    animation: none !important;
+  }
+}
