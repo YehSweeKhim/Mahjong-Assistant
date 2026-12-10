@@ -13,14 +13,15 @@ const pwa = VitePWA({
     short_name: 'Mahjong SG',
     description: 'Singapore mahjong payouts, and every way to win',
     lang: 'en-SG',
-    start_url: '/',
+    // These paths are relative to the manifest, so the app also works from a folder, as on GitHub Pages
+    start_url: '.',
     display: 'standalone',
     theme_color: '#F1EBDF',
     background_color: '#F1EBDF',
     icons: [
-      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   },
   workbox: {
